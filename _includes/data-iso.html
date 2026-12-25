@@ -1,5 +1,5 @@
 {%- comment -%} Devolve AAAA-MM-DD a partir do campo "data" (aceita 25/12/2026 e 2026-12-25) ou do começo do nome do arquivo. {%- endcomment -%}
-{%- assign d = include.texto.data | append: "" -%}
+{%- assign d = include.valor | default: include.texto.data | append: "" -%}
 {%- if d contains "/" -%}
 {%- assign partes_data = d | split: "/" -%}
 {%- assign dia = partes_data[0] | strip | prepend: "0" | slice: -2, 2 -%}{%- assign mes = partes_data[1] | prepend: "0" | slice: -2, 2 -%}

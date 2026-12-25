@@ -1,6 +1,9 @@
 ---
 tema: Cível
 data: 25/12/2026
+atualizado: 25/12/2026
+resumo: Resposta em uma ou duas frases, com até 155 caracteres.
+tags: [mudar de nome, posso mudar meu nome, cartório]
 video: https://www.youtube.com/watch?v=CODIGO
 ---
 
@@ -19,3 +22,19 @@ Texto com **negrito**, *itálico* e [um link](https://www.planalto.gov.br).
 - Outro item
 
 > Uma citação ou um aviso.
+
+Um termo jurídico com explicação, que vira um botão: [averbação](#termo "Anotação da mudança no seu registro.").
+
+Uma busca por cidade e estado, sozinha na linha:
+
+[cartório de registro civil das pessoas naturais](#busca "cidade")
+
+Uma busca só por estado:
+
+[Defensoria Pública](#busca "estado")
+
+> **Nome da lei, artigo**
+>
+> Texto integral do artigo.
+>
+> [Ler a lei completa](https://www.planalto.gov.br)

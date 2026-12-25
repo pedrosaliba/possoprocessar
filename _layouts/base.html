@@ -11,6 +11,10 @@
 <meta property="og:description" content="{{ resumo | strip | replace: '"', "&quot;" }}">
 <meta property="og:image" content="{{ "/recursos/compartilhar.png" | absolute_url }}">
 <meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta name="twitter:card" content="summary_large_image">
+{% if page.layout == "texto" %}{% include dados-do-texto.html titulo=titulo resumo=resumo %}{% else %}<meta property="og:type" content="website">{% endif %}
 <link rel="canonical" href="{{ page.url | absolute_url }}">
 <link rel="icon" href="{{ "/recursos/reduzida-circulo.svg" | relative_url }}" type="image/svg+xml">
 <link rel="stylesheet" href="{{ "/recursos/estilo.css" | relative_url }}">
@@ -30,5 +34,6 @@
 <p class="redes">{{ site.arroba }}{% for r in site.redes %} <a href="{{ r.link }}">{{ r.nome }}</a>{% endfor %}</p>
 </div>
 </footer>
+{% if page.layout == "texto" %}<script src="{{ "/recursos/texto.js" | relative_url }}"></script>{% endif %}
 </body>
 </html>

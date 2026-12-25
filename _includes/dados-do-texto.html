@@ -1,0 +1,37 @@
+{%- comment -%} Dados lidos por buscadores, redes sociais e agentes de IA (schema.org). {%- endcomment -%}
+{%- capture publicado -%}{% include data-iso.html texto=page %}{%- endcapture -%}
+{%- capture revisto -%}{% if page.atualizado %}{% include data-iso.html texto=page valor=page.atualizado %}{% else %}{{ publicado }}{% endif %}{%- endcapture -%}
+{%- capture nome -%}{% include titulo.html texto=page %}{%- endcapture -%}
+<meta property="og:type" content="article">
+{%- if publicado != "" %}
+<meta property="article:published_time" content="{{ publicado }}">
+<meta property="article:modified_time" content="{{ revisto }}">
+{%- endif %}
+{%- if page.tema %}
+<meta property="article:section" content="{{ page.tema | escape }}">
+{%- endif %}
+{%- for t in page.tags %}
+<meta property="article:tag" content="{{ t | escape }}">
+{%- endfor %}
+{%- if page.tags.size > 0 %}
+<meta name="keywords" content="{{ page.tags | join: ", " | escape }}">
+{%- endif %}
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@type": "Article",
+"headline": {{ nome | strip | replace: "&amp;", "&" | jsonify }},
+"description": {{ include.resumo | strip | replace: "&amp;", "&" | jsonify }},
+"inLanguage": "pt-BR",
+"url": {{ page.url | absolute_url | jsonify }},
+"mainEntityOfPage": {{ page.url | absolute_url | jsonify }},
+"image": {{ "/recursos/compartilhar.png" | absolute_url | jsonify }},
+{% if publicado != "" %}"datePublished": {{ publicado | jsonify }},
+"dateModified": {{ revisto | jsonify }},
+{% endif %}{% if page.tema %}"articleSection": {{ page.tema | jsonify }},
+{% endif %}{% if page.tags.size > 0 %}"keywords": {{ page.tags | jsonify }},
+{% endif %}"isAccessibleForFree": true,
+"author": {"@type": "Person", "name": "Pedro Saliba", "jobTitle": "Advogado e sociólogo", "url": {{ "/sobre/" | absolute_url | jsonify }}},
+"publisher": {"@type": "Organization", "name": {{ site.title | jsonify }}, "url": {{ "/" | absolute_url | jsonify }}, "sameAs": {{ site.redes | map: "link" | jsonify }}}
+}
+</script>
