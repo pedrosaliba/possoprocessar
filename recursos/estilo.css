@@ -112,3 +112,5 @@ button,input,select{font:inherit;color:inherit}
 .atencao .chamada{border-color:#C92F26;background:#C92F26 url(padronagens/zebrado.svg) center/26rem auto}
 .atencao .chamada:before{background-image:url(emojis/atencao.svg)}
 .atencao strong{color:#B3261E}
+/* Em telas largas, os boxes ocupam 3/4 da coluna de texto. No celular, a largura toda. */
+@media (min-width:40rem){.box{width:75%;margin-left:auto;margin-right:auto}}
