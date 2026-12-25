@@ -27,6 +27,6 @@ resumo: Frase que aparece na página inicial.
 ---
 ```
 
-As `tags` são os assuntos do texto: aparecem no fim da página e nos dados lidos por buscadores e agentes de IA. Sem `resumo`, o site usa o primeiro parágrafo. Se o resumo tiver dois-pontos, ponha a frase entre aspas. Os temas aceitos estão em `_data/temas.yml`. Termos jurídicos com janela de explicação, buscas por cidade e citações da lei usam Markdown comum. Parágrafos que começam com "O que dizer:" ou "Atenção:" viram boxes ilustrados, com emojis do Noto Emoji (Google, licença Apache 2.0). Há um exemplo de tudo em `modelo-de-texto.md`.
+As `tags` são os assuntos do texto: aparecem no fim da página e nos dados lidos por buscadores e agentes de IA. Sem `resumo`, o site usa o primeiro parágrafo. Se o resumo tiver dois-pontos, ponha a frase entre aspas. Os temas aceitos estão em `_data/temas.yml`. Termos jurídicos com janela de explicação, buscas por cidade e citações da lei usam Markdown comum. Textos com quatro ou mais subtítulos (`## `) ganham um índice no começo. Parágrafos que começam com "O que dizer:" ou "Atenção:" viram boxes ilustrados, com emojis do Noto Emoji (Google, licença Apache 2.0). Há um exemplo de tudo em `modelo-de-texto.md`.
 
 Tudo o que entra na pasta `textos` é publicado. Guarde os rascunhos em outro lugar. Este repositório é público: qualquer pessoa pode ler os arquivos e as versões antigas.

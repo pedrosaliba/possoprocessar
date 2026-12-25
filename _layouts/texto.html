@@ -10,7 +10,7 @@ layout: base
 <main id="conteudo" class="coluna">
 {% if page.video %}<p class="video"><a href="{{ page.video }}">Assista ao vídeo sobre este tema</a></p>{% endif %}
 <article class="corrido texto">
-{{ content }}
+{% include indice.html html=content %}
 </article>
 {% if page.tags.size > 0 %}<p class="assuntos"><strong>Assuntos:</strong> {{ page.tags | join: ", " }}</p>{% endif %}
 <p class="voltar"><a href="{{ "/" | relative_url }}#textos">Ver todos os textos</a></p>

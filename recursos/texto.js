@@ -9,6 +9,10 @@
 const el = (tag, props, ...filhos) => { const e = Object.assign(document.createElement(tag), props); e.append(...filhos); return e; };
 const artigo = document.querySelector('.texto');
 
+// No celular, o índice começa fechado
+const indice = artigo.querySelector('.indice');
+if (indice && matchMedia('(max-width:40rem)').matches) indice.open = false;
+
 // Termos jurídicos
 const nome = el('h2', {id: 'janela-nome'}), explica = el('p');
 const janela = el('dialog', {className: 'janela'},

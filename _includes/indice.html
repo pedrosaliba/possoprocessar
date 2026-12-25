@@ -1,0 +1,15 @@
+{%- comment -%} Índice com links para os subtítulos (## e ###). Aparece antes do primeiro ##, em textos com pelo menos quatro. {%- endcomment -%}
+{%- assign partes = include.html | split: '<h2 id="' -%}
+{%- if partes.size < 5 -%}{{ include.html }}{%- else -%}
+{{ partes[0] }}
+<details class="indice" open>
+<summary>O que você procura?</summary>
+<ul>
+{% for h2 in partes offset: 1 %}<li><a href="#{{ h2 | split: '"' | first }}">{{ h2 | split: '</h2>' | first | split: '">' | last | strip_html }}</a>
+{%- assign sub = h2 | split: '<h3 id="' -%}
+{%- if sub.size > 1 %}<ul>{% for h3 in sub offset: 1 %}<li><a href="#{{ h3 | split: '"' | first }}">{{ h3 | split: '</h3>' | first | split: '">' | last | strip_html }}</a></li>{% endfor %}</ul>{% endif -%}
+</li>
+{% endfor %}</ul>
+</details>
+{% for h2 in partes offset: 1 %}<h2 id="{{ h2 }}{% endfor %}
+{%- endif -%}

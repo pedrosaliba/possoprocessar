@@ -114,3 +114,13 @@ button,input,select{font:inherit;color:inherit}
 .atencao strong{color:#B3261E}
 /* Em telas largas, os boxes ocupam 3/4 da coluna de texto. No celular, a largura toda. */
 @media (min-width:40rem){.box{width:75%;margin-left:auto;margin-right:auto}}
+/* Índice do texto */
+.indice{margin:1.8rem 0 2.4rem;border:3px solid var(--preto);border-radius:1.4rem;background:radial-gradient(#EDEBEA,#EFEDEC 59%,#F5F4F3 86%,#FCFCFA);font-size:1.12rem;line-height:1.3}
+.indice summary{padding:.8rem 1.4rem;cursor:pointer;font-size:1.35rem;font-weight:700}
+.indice ul{margin:0;padding:0 1.4rem .7rem;list-style:none}
+.indice li{margin:0;break-inside:avoid}
+.indice li a{display:block;padding:.3rem 0}
+.indice ul ul{margin:.1rem 0 .4rem .2rem;padding:0 0 0 .9rem;border-left:3px solid var(--azul);font-size:1.05rem}
+.corrido :is(h2,h3){scroll-margin-top:1rem}
+@media print{.indice{display:none}}
+@media (min-width:46rem){.indice>ul{columns:2;column-gap:2rem}}
