@@ -25,6 +25,14 @@ Texto com **negrito**, *itálico* e [um link](https://www.planalto.gov.br).
 
 Um termo jurídico com explicação, que vira um botão: [averbação](#termo "Anotação da mudança no seu registro.").
 
+Um parágrafo que começa com "O que dizer:" vira um balão de fala:
+
+**O que dizer:** "Quero mudar o meu prenome no cartório."
+
+Um parágrafo que começa com "Atenção:" vira um box vermelho:
+
+Atenção: cartório de notas não faz esse serviço.
+
 Uma busca por cidade e estado, sozinha na linha:
 
 [cartório de registro civil das pessoas naturais](#busca "cidade")

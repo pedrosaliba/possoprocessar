@@ -2,6 +2,8 @@
    [termo](#termo "explicação")                 abre uma janela com a explicação
    [o que buscar](#busca "cidade")              pergunta cidade e estado e faz a busca
    [o que buscar](#busca "estado")              pergunta só o estado
+   **O que dizer:** "frase"  (no início)        vira um balão de fala
+   Atenção: aviso  (no início)                  vira um box vermelho de atenção
    > **Lei...** (citação longa)                 mostra o começo e um botão para ler tudo */
 {
 const el = (tag, props, ...filhos) => { const e = Object.assign(document.createElement(tag), props); e.append(...filhos); return e; };
@@ -21,6 +23,23 @@ for (const a of artigo.querySelectorAll('a[href="#termo"]')) {
   }}, ...a.childNodes);
   b.setAttribute('aria-haspopup', 'dialog');
   a.replaceWith(b);
+}
+
+// Balão de fala e box de atenção
+for (const p of artigo.querySelectorAll('p')) {
+  const m = p.closest('blockquote') ? null : p.textContent.match(/^\s*(O que dizer|Atenção)\s*[:!.]\s*/i);
+  if (!m) continue;
+  // Tira a chamada do começo do parágrafo, mesmo que ela esteja em negrito.
+  const nos = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+  let resta = m[0].length, no;
+  while (resta && (no = nos.nextNode())) { const c = Math.min(resta, no.length); no.deleteData(0, c); resta -= c; }
+  while (no && !no.length) no = nos.nextNode();
+  if (no) no.data = no.data.charAt(0).toUpperCase() + no.data.slice(1);
+  p.querySelectorAll('strong,em').forEach(e => { if (!e.textContent) e.remove(); });
+  const fala = /^o/i.test(m[1]);
+  const box = el('div', {className: 'box ' + (fala ? 'fala' : 'atencao')}, el('p', {className: 'chamada', textContent: fala ? 'O que dizer' : 'Atenção'}));
+  box.setAttribute('role', 'note');
+  p.replaceWith(box); box.append(p);
 }
 
 // Busca por cidade e estado
