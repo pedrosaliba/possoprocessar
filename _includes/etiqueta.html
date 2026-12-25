@@ -1,0 +1,6 @@
+{%- if include.tema -%}
+{%- assign procurado = include.tema | downcase | strip -%}
+{%- assign cor = nil -%}
+{%- for t in site.data.temas -%}{%- assign nome = t.nome | downcase -%}{%- if nome == procurado -%}{%- assign cor = t -%}{%- endif -%}{%- endfor -%}
+<span class="etiqueta{% if cor.sombra %} sombra{% endif %}"{% if cor %} style="background:{{ cor.fundo }};color:{{ cor.texto }}"{% endif %}>{% if cor %}{{ cor.nome }}{% else %}{{ include.tema | escape }}{% endif %}</span>
+{%- endif -%}

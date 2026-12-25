@@ -1,0 +1,30 @@
+# Site do Posso Processar?
+
+Cada arquivo `.md` da pasta `textos` vira uma página do site e entra sozinho na página inicial.
+
+## Publicar um texto
+
+1. Abra a pasta [textos](textos) no GitHub.
+2. Clique em **Add file**, depois em **Upload files**, e arraste o arquivo `.md`.
+3. Clique em **Commit changes**. O texto costuma aparecer em poucos minutos (o GitHub avisa que pode levar até 10).
+
+Para corrigir, abra o arquivo, clique no lápis, edite e salve. Para tirar do ar, apague o arquivo.
+
+## O arquivo
+
+Comece pelo título, com `# `, e escreva o texto. Isso já basta. O nome do arquivo vira o endereço: `mudanca-de-nome.md` fica em `/textos/mudanca-de-nome/`. Prefira nomes sem espaço nem acento e não os mude depois de divulgar o link.
+
+Se quiser etiqueta de tema, data e link do vídeo, ponha este cabeçalho antes do título (cada linha é opcional):
+
+```
+---
+tema: Cível
+data: 25/12/2026
+video: https://www.youtube.com/watch?v=CODIGO
+resumo: Frase que aparece na página inicial.
+---
+```
+
+Sem `resumo`, o site usa o primeiro parágrafo. Se o resumo tiver dois-pontos, ponha a frase entre aspas. Os temas aceitos estão em `_data/temas.yml`. Há um exemplo completo em `modelo-de-texto.md`.
+
+Tudo o que entra na pasta `textos` é publicado. Guarde os rascunhos em outro lugar. Este repositório é público: qualquer pessoa pode ler os arquivos e as versões antigas.

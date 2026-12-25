@@ -1,0 +1,26 @@
+# Configuração do site. No dia a dia, você não precisa mexer aqui.
+title: "Posso Processar?"
+descricao: "Educação jurídica & cidadania digital"
+lang: pt-BR
+timezone: America/Sao_Paulo
+arroba: "@possoprocessar"
+redes:
+  - {nome: YouTube, link: "https://www.youtube.com/@possoprocessar"}
+  - {nome: Instagram, link: "https://www.instagram.com/possoprocessar"}
+  - {nome: TikTok, link: "https://www.tiktok.com/@possoprocessar"}
+
+theme: null
+permalink: pretty
+plugins:
+  - jekyll-optional-front-matter
+  - jekyll-titles-from-headings
+  - jekyll-sitemap
+optional_front_matter: {remove_originals: true}
+titles_from_headings: {enabled: true, strip_title: true, collections: false}
+exclude: [vendor, README.md, modelo-de-texto.md, Gemfile, Gemfile.lock]
+
+defaults:
+  - scope: {path: "", type: pages}
+    values: {layout: pagina}
+  - scope: {path: textos, type: pages}
+    values: {layout: texto}

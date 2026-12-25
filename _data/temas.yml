@@ -1,0 +1,15 @@
+# Temas do canal: cor de fundo e cor do texto da etiqueta.
+- {nome: Dúvidas gerais, fundo: "#1E1F1B", texto: "#F4F2F1"}
+- {nome: Constituição, fundo: "#2A5B2A", texto: "#F4F2F1"}
+- {nome: Penal, fundo: "#77787F", texto: "#F4F2F1"}
+- {nome: Ecologia, fundo: "#54A84E", texto: "#1E1F1B"}
+- {nome: Mulheres, fundo: "#6831A8", texto: "#F4F2F1"}
+- {nome: Advogar agora, fundo: "#C92F26", texto: "#F4F2F1"}
+- {nome: Seguridade social, fundo: "#40CC96", texto: "#1E1F1B"}
+- {nome: Desigualdade, fundo: "#B494F2", texto: "#1E1F1B"}
+- {nome: Trabalhista, fundo: "#EA6D36", texto: "#1E1F1B"}
+- {nome: Consumidor, fundo: "#6EC6D8", texto: "#1E1F1B"}
+- {nome: Políticas públicas, fundo: "#F47FF7", texto: "#1E1F1B"}
+- {nome: Cultura, fundo: "#E2E154", texto: "#1E1F1B"}
+- {nome: Cível, fundo: "#3064D8", texto: "#F4F2F1"}
+- {nome: LGBTQIA+, fundo: "linear-gradient(90deg,#C92F26,#EA6D36 13%,#E2E154 26%,#54A84E 39%,#6EC6D8 51%,#3064D8 61%,#26325D 74%,#6831A8 87%,#F47FF7)", texto: "#EFEDEC", sombra: true}

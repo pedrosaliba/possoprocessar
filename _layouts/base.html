@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+{%- capture titulo -%}{%- if page.url == "/" -%}{{ site.title }} {{ site.descricao }}{%- else -%}{% include titulo.html texto=page %} | {{ site.title }}{%- endif -%}{%- endcapture -%}
+{%- capture resumo -%}{%- if page.dir contains "/textos/" -%}{% include resumo.html texto=page %}{%- else -%}{{ site.descricao }}{%- endif -%}{%- endcapture %}
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ titulo | strip | replace: '"', "&quot;" }}</title>
+<meta name="description" content="{{ resumo | strip | replace: '"', "&quot;" }}">
+<meta property="og:title" content="{{ titulo | strip | replace: '"', "&quot;" }}">
+<meta property="og:description" content="{{ resumo | strip | replace: '"', "&quot;" }}">
+<meta property="og:image" content="{{ "/recursos/compartilhar.png" | absolute_url }}">
+<meta property="og:locale" content="pt_BR">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<link rel="icon" href="{{ "/recursos/reduzida-circulo.svg" | relative_url }}" type="image/svg+xml">
+<link rel="stylesheet" href="{{ "/recursos/estilo.css" | relative_url }}">
+</head>
+<body>
+<a class="pular" href="#conteudo">Ir para o texto</a>
+<header class="topo{% if page.url == "/" %} inicial{% endif %}">
+<nav class="barra" aria-label="Principal">
+<a class="marca" href="{{ "/" | relative_url }}"><img src="{{ "/recursos/nome-uma-linha.svg" | relative_url }}" alt="Posso Processar? Página inicial" width="465" height="53"></a>
+<a href="{{ "/" | relative_url }}#textos">Textos</a>
+<a href="{{ "/sobre/" | relative_url }}">Sobre</a>
+</nav>
+{{ content }}
+<footer class="rodape">
+<div>
+<p>O conteúdo deste site é informativo e não substitui a orientação jurídica para o seu caso.</p>
+<p class="redes">{{ site.arroba }}{% for r in site.redes %} <a href="{{ r.link }}">{{ r.nome }}</a>{% endfor %}</p>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,5 @@
+{%- if include.iso != "" -%}
+{%- assign partes_data = include.iso | split: "-" -%}{%- assign n_mes = partes_data[1] | plus: 0 | minus: 1 -%}
+{%- assign meses = "janeiro,fevereiro,março,abril,maio,junho,julho,agosto,setembro,outubro,novembro,dezembro" | split: "," -%}
+<time datetime="{{ include.iso }}">{{ partes_data[2] | plus: 0 }} de {{ meses[n_mes] }} de {{ partes_data[0] }}</time>
+{%- endif -%}

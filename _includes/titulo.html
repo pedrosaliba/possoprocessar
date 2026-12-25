@@ -1,0 +1,1 @@
+{%- if include.texto.title -%}{{ include.texto.title | strip_html | strip }}{%- else -%}{{ include.texto.name | remove: ".markdown" | remove: ".md" | replace: "-", " " | capitalize }}{%- endif -%}

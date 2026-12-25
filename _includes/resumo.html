@@ -1,0 +1,6 @@
+{%- if include.texto.resumo -%}{{ include.texto.resumo | strip_html }}
+{%- else -%}
+{%- assign partes = include.texto.content | markdownify | split: "<p>" -%}
+{%- assign primeiro = partes[1] | split: "</p>" | first -%}
+{{- primeiro | strip_html | normalize_whitespace | truncate: 180 -}}
+{%- endif -%}

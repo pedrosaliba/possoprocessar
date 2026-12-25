@@ -1,0 +1,28 @@
+---
+layout: base
+---
+<div class="abertura"><h1>Educação jurídica <span class="e">&amp;</span> cidadania digital</h1></div>
+</header>
+<main id="conteudo" class="coluna">
+<h2 id="textos" class="secao">Textos</h2>
+{%- assign ordem = "" | split: "" -%}
+{%- for p in site.pages -%}{%- if p.layout == "texto" -%}
+{%- capture iso -%}{% include data-iso.html texto=p %}{%- endcapture -%}
+{%- capture chave -%}{{ iso | strip | default: "0000-00-00" }}|{{ p.url }}{%- endcapture -%}
+{%- assign ordem = ordem | push: chave -%}
+{%- endif -%}{%- endfor -%}
+{%- assign ordem = ordem | sort | reverse %}
+{% if ordem.size == 0 %}<p>Os primeiros textos chegam em breve.</p>{% endif %}
+<ul class="lista">
+{%- for chave in ordem -%}
+{%- assign endereco = chave | split: "|" | last -%}
+{%- assign p = site.pages | where: "url", endereco | first %}
+<li>
+{%- capture iso -%}{% include data-iso.html texto=p %}{%- endcapture %}
+<p class="meta">{% include etiqueta.html tema=p.tema %} {% include data-extenso.html iso=iso %}</p>
+<h3><a href="{{ p.url | relative_url }}">{% include titulo.html texto=p %}</a></h3>
+<p>{% include resumo.html texto=p %}</p>
+</li>
+{%- endfor %}
+</ul>
+</main>
