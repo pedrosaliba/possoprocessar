@@ -16,20 +16,21 @@
 <meta name="twitter:card" content="summary_large_image">
 {% if page.layout == "texto" %}{% include dados-do-texto.html titulo=titulo resumo=resumo %}{% else %}<meta property="og:type" content="website">{% endif %}
 <link rel="canonical" href="{{ page.url | absolute_url }}">
-<link rel="icon" href="{{ "/recursos/reduzida-circulo.svg" | relative_url }}" type="image/svg+xml">
+<link rel="icon" href="{{ "/recursos/marca-5.svg" | relative_url }}" type="image/svg+xml">
 <link rel="stylesheet" href="{{ "/recursos/estilo.css" | relative_url }}">
 </head>
 <body>
 <a class="pular" href="#conteudo">Ir para o texto</a>
 <header class="topo{% if page.url == "/" %} inicial{% endif %}">
 <nav class="barra" aria-label="Principal">
-<a class="marca" href="{{ "/" | relative_url }}"><img src="{{ "/recursos/nome-uma-linha.svg" | relative_url }}" alt="Posso Processar? Página inicial" width="465" height="53"></a>
+<a class="marca" href="{{ "/" | relative_url }}"><img class="simbolo" src="{{ "/recursos/marca-5.svg" | relative_url }}" alt="" width="133" height="133"><img src="{{ "/recursos/nome-uma-linha.svg" | relative_url }}" alt="Posso Processar? Página inicial" width="465" height="53"></a>
 <a href="{{ "/" | relative_url }}#textos">Textos</a>
 <a href="{{ "/sobre/" | relative_url }}">Sobre</a>
 </nav>
 {{ content }}
 <footer class="rodape">
 <div>
+<img class="simbolo" src="{{ "/recursos/marca-5.svg" | relative_url }}" alt="" width="133" height="133">
 <p>O conteúdo deste site é informativo e não substitui a orientação jurídica para o seu caso.</p>
 <p class="redes">{{ site.arroba }}{% for r in site.redes %} <a href="{{ r.link }}">{{ r.nome }}</a>{% endfor %}</p>
 </div>
